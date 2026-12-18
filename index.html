@@ -52,6 +52,10 @@ img{max-width:100%}
   background:linear-gradient(180deg,rgba(8,4,2,.6),rgba(8,4,2,.52) 45%,rgba(8,4,2,.8))}
 #app{position:relative;z-index:1;max-width:768px;margin:0 auto;padding:0 16px calc(128px + var(--bottombar))}
 .view{animation:roomIn .6s ease both}
+.view.swipe-next{animation:swipeNext .38s ease both}
+.view.swipe-prev{animation:swipePrev .38s ease both}
+@keyframes swipeNext{from{opacity:.35;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes swipePrev{from{opacity:.35;transform:translateX(-56px)}to{opacity:1;transform:none}}
 @keyframes roomIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
 @keyframes bookIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .book-enter{animation:bookIn .55s ease both}
@@ -127,7 +131,7 @@ img{max-width:100%}
 .rhythm .rcard small{display:block;margin-top:2px;font-size:.75rem;color:var(--dim)}
 .continue-card{margin-top:12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);padding:20px}
 .continue-top{display:flex;gap:16px}
-.continue-cover{position:relative;width:64px;aspect-ratio:3/4;flex:none;overflow:hidden;border-radius:6px;
+.continue-cover{position:relative;width:54px;aspect-ratio:3/4;flex:none;overflow:hidden;border-radius:6px;
   border:1px solid var(--border);box-shadow:0 10px 22px rgba(0,0,0,.5);padding:0;background:#1c0a12}
 .continue-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .continue-kicker{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0}
@@ -252,14 +256,17 @@ img{max-width:100%}
 .searchwrap{margin-top:24px}
 
 /* Cartões de livro bem pequenos, 4 por linha */
-.books{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
-@media(min-width:640px){.books{grid-template-columns:repeat(5,1fr)}}
-@media(min-width:1024px){.books{grid-template-columns:repeat(6,1fr)}}
-.bookcard{overflow:hidden;border-radius:8px;border:1px solid rgba(138,106,47,.6);background:#1c0a12;
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+@media(min-width:640px){.books{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1024px){.books{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.bookcard{width:100%;max-width:88px;min-width:0;justify-self:center;overflow:hidden;border-radius:8px;border:1px solid rgba(138,106,47,.6);background:#1c0a12;
   box-shadow:0 8px 20px rgba(0,0,0,.45);animation:bookIn .55s ease both;text-align:left}
 .bookcard.reading{border:2px solid #e9c979;
   box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 16px rgba(233,201,121,.35)}
-.coverwrap{position:relative;aspect-ratio:3/4}
+.coverwrap{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden}
+img.coverimg{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;display:block}
+.bookcard.just-added{outline:2px solid #e9c979;outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(233,201,121,.25),0 10px 26px rgba(0,0,0,.55)}
 .coverwrap .coverimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .coverwrap .spine{position:absolute;inset:0;pointer-events:none;
   box-shadow:inset 7px 0 12px rgba(0,0,0,.38),inset -2px 0 5px rgba(255,255,255,.07),inset 0 0 0 1px rgba(0,0,0,.3)}
@@ -316,7 +323,7 @@ img{max-width:100%}
 .bar-row .track i{display:block;height:100%;background:var(--gold);opacity:.85;border-radius:99px}
 .minirow{display:flex;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px}
 .minirow:last-child{border-bottom:none;padding-bottom:0}
-.minicover{position:relative;width:40px;aspect-ratio:3/4;flex:none;overflow:hidden;border-radius:4px;
+.minicover{position:relative;width:36px;aspect-ratio:3/4;flex:none;overflow:hidden;border-radius:4px;
   border:1px solid var(--border);padding:0;background:#1c0a12}
 .minicover img{width:100%;height:100%;object-fit:cover;display:block}
 .minirow .mr-main{min-width:0;flex:1}
@@ -427,14 +434,14 @@ input[type="date"]{min-width:0;padding-left:8px;padding-right:4px}
 
 /* Detalhe do livro */
 .detail-sheet{overflow:hidden;padding:0}
-.detail-hero{position:relative;height:192px}
+.detail-hero{position:relative;height:168px}
 .detail-hero img.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .detail-hero .dh-shade{position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45) 55%,rgba(0,0,0,.85))}
 .detail-hero .dh-body{position:relative;display:flex;height:100%;align-items:flex-end;gap:16px;padding:20px}
-.detail-cover{position:relative;width:80px;aspect-ratio:3/4;flex:none;overflow:hidden;border-radius:6px;
+.detail-cover{position:relative;width:64px;aspect-ratio:3/4;flex:none;overflow:hidden;border-radius:6px;
   border:1px solid rgba(233,201,121,.6);box-shadow:0 12px 26px rgba(0,0,0,.55);background:#1c0a12}
-@media(min-width:640px){.detail-cover{width:96px}}
+@media(min-width:640px){.detail-cover{width:72px}}
 .detail-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .detail-hero .dh-kicker{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
   color:rgba(255,255,255,.7);margin:0}
@@ -468,7 +475,7 @@ input[type="date"]{min-width:0;padding-left:8px;padding-right:4px}
   padding:24px 24px 20px;text-align:center}
 .sharecard .sc-kicker{font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
   color:var(--accent-soft);margin:0}
-.sharecard .sc-cover{position:relative;margin-top:12px;width:74px;aspect-ratio:3/4;overflow:hidden;
+.sharecard .sc-cover{position:relative;margin-top:12px;width:62px;aspect-ratio:3/4;overflow:hidden;
   border-radius:4px;border:1px solid rgba(233,201,121,.7);box-shadow:0 14px 30px rgba(0,0,0,.6);background:#1c0a12}
 .sharecard .sc-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .sharecard h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;line-height:1.3;font-weight:700;
@@ -649,7 +656,7 @@ input[type=range]{padding:0;accent-color:#e9c979;min-height:40px;background:tran
 <div id="bg" aria-hidden="true"><div class="roomimg"></div><span class="scrim"></span></div>
 <main id="app" aria-live="polite"></main>
 
-<nav class="bottomnav hidden" id="bottomnav" aria-label="Navegação principal">
+<nav class="bottomnav hidden" id="bottomnav" aria-label="Navegação principal — deslize para a esquerda ou para a direita para trocar de aba">
   <div class="inner">
     <button class="navbtn" data-action="nav" data-view="home" aria-label="Início"></button>
     <button class="navbtn" data-action="nav" data-view="biblioteca" aria-label="Biblioteca"></button>
@@ -967,6 +974,57 @@ window.addEventListener("popstate",()=>{
  popView();
 });
 
+/* ---------- andar pelas barras de navegação deslizando ----------
+   Deslizar para a esquerda avança uma aba; para a direita, volta.
+   Vale para a barra principal (Início, Biblioteca, Estatísticas,
+   Caderno, Ajustes) e, dentro de uma sala, para as abas dela
+   (Livros, Sobre, Coleção) — nas pontas, continua para a barra
+   principal. Não age no leitor, em janelas abertas nem em campos. */
+const NAV_ORDER=["home","biblioteca","stats","notebook","ajustes"];
+const ROOM_TABS=["livros","sobre","colecao"];
+function swipeNav(dir){
+ if(!S.onboarded||modalStack.length||reader.book)return;
+ if($("#portalFx").classList.contains("open"))return;
+ const slide=()=>{const v=$("#app .view");
+  if(v)v.classList.add(dir>0?"swipe-next":"swipe-prev")};
+ if(cur().name==="shelf"){
+  const i=ROOM_TABS.indexOf(roomTab),j=i+dir;
+  if(j>=0&&j<ROOM_TABS.length){roomTab=ROOM_TABS[j];render();slide();return}
+ }
+ const tabOf={home:"home",biblioteca:"biblioteca",shelf:"biblioteca",
+  todos:"biblioteca",stats:"stats",notebook:"notebook",
+  ajustes:"ajustes",profile:"ajustes"};
+ const i=NAV_ORDER.indexOf(tabOf[cur().name]||"home"),j=i+dir;
+ if(j<0||j>=NAV_ORDER.length)return;
+ const target=NAV_ORDER[j];
+ if(target==="home"){stack=[{name:"home"}];
+  try{history.pushState({bib:1},"")}catch(err){}
+  render();window.scrollTo(0,0)}
+ else go(target);
+ slide();
+}
+let swipeStart=null,swipeAt=0;
+document.addEventListener("touchstart",e=>{
+ if(e.touches.length!==1){swipeStart=null;return}
+ const t=e.touches[0],el=e.target;
+ if(el.closest&&el.closest("input,textarea,select,[contenteditable],#reader,.overlay"))
+  {swipeStart=null;return}
+ swipeStart={x:t.clientX,y:t.clientY,t:Date.now()};
+},{passive:true});
+document.addEventListener("touchend",e=>{
+ if(!swipeStart||e.changedTouches.length!==1)return;
+ const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,
+  dy=t.clientY-swipeStart.y,dt=Date.now()-swipeStart.t;
+ swipeStart=null;
+ if(dt>700||Math.abs(dx)<56||Math.abs(dx)<Math.abs(dy)*1.4)return;
+ swipeAt=Date.now();
+ swipeNav(dx<0?1:-1);
+},{passive:true});
+/* O toque que termina o deslize não vira clique no botão de baixo. */
+document.addEventListener("click",e=>{
+ if(Date.now()-swipeAt<350){e.preventDefault();e.stopPropagation()}
+},true);
+
 /* ---------- modais ---------- */
 function openModal(html,sheetClass){
  const root=$("#modalRoot");
@@ -1060,9 +1118,29 @@ function setBg(theme){
 function readingFirst(list){
  return list.slice().sort((a,b)=>Number(b.status==="lendo")-Number(a.status==="lendo"));
 }
+let justAddedIds=new Set();
+/* Ao escolher a sala do livro, ele consta lá na hora: abre a sala já
+   sem filtro/busca escondendo o cartão, com destaque dourado nele. */
+function showBooksInRoom(shelfId,ids){
+ justAddedIds=new Set(ids||[]);
+ shelfFilter="todos";shelfSearch="";roomTab="livros";shelfSort="recentes";
+ modalStack.forEach(w=>w.remove());modalStack=[];
+ setTimeout(()=>{
+  if(cur().name==="shelf"&&cur().shelfId===shelfId){render();window.scrollTo(0,0)}
+  else go("shelf",{shelfId});
+  setTimeout(()=>{const el=document.querySelector(".bookcard.just-added");
+   if(el)el.scrollIntoView({block:"center",behavior:"smooth"})},140);
+  setTimeout(()=>{justAddedIds.clear();
+   $$(".bookcard.just-added").forEach(e=>e.classList.remove("just-added"))},6000);
+ },70);
+}
+function roomName(shelfId){const sh=shelfById(shelfId);
+ if(!sh)return"sua biblioteca";const info=shelfInfo(sh);
+ return info.room+" ("+info.label+")"}
 function bookCardHTML(b,index){
  const pct=progressPct(b),t=totalPages(b),reading=b.status==="lendo";
- return '<article class="bookcard'+(reading?" reading":"")+'" style="animation-delay:'+
+ return '<article class="bookcard'+(reading?" reading":"")+(justAddedIds.has(b.id)?" just-added":"")+
+  '" data-book-id="'+esc(b.id)+'" style="animation-delay:'+
   Math.min(index,10)*50+'ms"><div class="coverwrap">'+coverArt(b,index,"card")+
   '<span class="spine" aria-hidden="true"></span>'+
   '<button class="coverbtn" data-action="read-book" data-id="'+esc(b.id)+'" aria-label="'+
@@ -1874,7 +1952,7 @@ async function saveBookForm(){
  saveBtn.textContent=pendingFiles.length?"Enviando arquivo…":"Salvando…";
  try{
   if(editingBookId){
-   const b=bookById(editingBookId);const wasLido=b.status==="lido";
+   const b=bookById(editingBookId);const wasLido=b.status==="lido";const prevShelfId=b.shelfId;
    Object.assign(b,{title:title||b.title,author:author||b.author,shelfId,status,genre,noteText,
     startedAt,finishedAt,favorite:formFavorite,rating:formRating,
     pages:pages||b.pages,synopsis,cover:pendingCover||b.cover});
@@ -1884,12 +1962,15 @@ async function saveBookForm(){
      b.format=parsed.format||"";b.fileName=pendingFiles[0].name;
      if(!b.cover&&parsed.cover)b.cover=parsed.cover;if(!b.pages&&parsed.pages)b.pages=parsed.pages;}
    if(status==="lido")b.progress=1;
-   saveNow();closeModal();render();
+   saveNow();closeModal();
+   if(shelfId!==prevShelfId){showBooksInRoom(shelfId,[b.id]);
+    toast("“"+b.title+"” já está em "+roomName(shelfId)+".")}
+   else render();
    if(status==="lido"&&!wasLido)shareCardModal(b);
    return;
   }
   if(pendingFiles.length){
-   let added=0;
+   let added=0;const addedIds=[];
    for(const file of pendingFiles){
     try{
      const parsed=await parseBookFile(file);
@@ -1905,11 +1986,14 @@ async function saveBookForm(){
        format:parsed.format||"",fileName:file.name});
      if(status==="lido")b.progress=1;
      else if(pages&&!isNaN(current))b.progress=clamp(current/pages,0,1);
-     S.books.unshift(b);await DB.set("text:"+b.id,parsed.chapters);added++;
+     S.books.unshift(b);await DB.set("text:"+b.id,parsed.chapters);added++;addedIds.push(b.id);
     }catch(e){console.error(e);toast("Não consegui ler “"+file.name+"”.")}
    }
-   saveNow();closeModal();render();
-   if(added)toast(added===1?"Livro adicionado à sua biblioteca.":added+" livros adicionados à sua biblioteca.");
+   saveNow();closeModal();
+   if(added){showBooksInRoom(shelfId,addedIds);
+    toast(added===1?"Livro já está em "+roomName(shelfId)+"."
+     :added+" livros já estão em "+roomName(shelfId)+".")}
+   else render();
    return;
   }
   const b=newBook({title,author,shelfId,status,genre,noteText,startedAt,finishedAt,
@@ -1917,8 +2001,8 @@ async function saveBookForm(){
    hasText:false,charCount:0,fileName:""});
   if(status==="lido")b.progress=1;
   else if(pages&&!isNaN(current))b.progress=clamp(current/pages,0,1);
-  S.books.unshift(b);saveNow();closeModal();render();
-  toast("“"+title+"” entrou para a sua biblioteca.");
+  S.books.unshift(b);saveNow();closeModal();showBooksInRoom(shelfId,[b.id]);
+  toast("“"+title+"” já está em "+roomName(shelfId)+".");
  }catch(e){console.error(e);fail("Não foi possível salvar o livro. Tente de novo.");
   saveBtn.disabled=false;saveBtn.textContent="Tentar de novo"}
 }
